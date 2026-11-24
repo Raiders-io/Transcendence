@@ -9,6 +9,7 @@ _This project has been created as part of the 42 curriculum by ppontet, halnuma,
 - [Transcendence](#transcendence)
   - [Context](#context)
   - [📋 Table of Contents](#-table-of-contents)
+  - [Languages](#languages)
   - [Introduction](#introduction)
   - [Description](#description)
   - [⚙️ Instructions](#️-instructions)
@@ -22,6 +23,10 @@ _This project has been created as part of the 42 curriculum by ppontet, halnuma,
   - [🚀 Features](#-features)
   - [Modules](#modules)
   - [Resources](#resources)
+
+## Languages
+
+[🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md)
 
 ## Introduction
 
