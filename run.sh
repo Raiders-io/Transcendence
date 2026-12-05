@@ -22,44 +22,34 @@ RESET=$'\033[0m'
 # Per-service Makefile targets for each lifecycle command, mirroring the
 # per-service Makefiles. A missing entry means the service's Makefile has no
 # such target.
+# Single source of truth for the command list: usage() and main() read it,
+# and run-completion.bash / run-completion.zsh extract this exact line with
+# sed, so keep it on a single line. Dispatch convention: <cmd> -> cmd_<cmd>
+# with '-' replaced by '_'.
+COMMANDS=(env env-force network up down down-v services list completion completion-install help)
+declare -A CMD_HELP=(
+  [env]="Generate the .env files (skipped when they already exist)"
+  [env-force]="Regenerate the .env files, overwriting the existing ones"
+  [network]="Create the docker networks (public, api, monitoring) if missing"
+  [up]="Create the docker networks, start the main stack and every service"
+  [down]="Stop and remove the containers of the stack and every service"
+  [down-v]="Same as down, and remove the volumes where supported (data loss)"
+  [services]="Start every service without the main stack"
+  [list]="Print each service name and run its 'make list' target"
+  [completion]="Print shell code enabling completion: eval \"\$(./run.sh completion)\""
+  [completion-install]="Register completion permanently in ~/.zshrc or ~/.bashrc"
+  [help]="Show this help"
+)
+
 SERVICE_ORDER=(ObjectStorage Backend_Auth-Service Backend-Messaging-Service Backend-User-Service Backend-Lesson exam)
-declare -A SERVICE_ENV_TARGETS=(
-  ["ObjectStorage"]="env"
-  ["Backend_Auth-Service"]="env"
-  ["Backend-Messaging-Service"]="env"
-)
-declare -A SERVICE_UP_TARGETS=(
-  ["ObjectStorage"]="env all"
-  ["Backend_Auth-Service"]="env all"
-  ["Backend-Messaging-Service"]="env all"
-  ["Backend-User-Service"]="all"
-  ["Backend-Lesson"]="all"
-  ["exam"]="all"
-)
-declare -A SERVICE_DOWN_TARGETS=(
-  ["ObjectStorage"]="down"
-  ["Backend_Auth-Service"]="down"
-  ["Backend-Messaging-Service"]="down"
-  ["Backend-User-Service"]="down"
-  ["Backend-Lesson"]="down"
-  ["exam"]="down"
-)
-declare -A SERVICE_LIST_TARGETS=(
-  ["ObjectStorage"]="list"
-  ["Backend_Auth-Service"]="list"
-  ["Backend-Messaging-Service"]="list"
-  ["Backend-User-Service"]="list"
-  ["Backend-Lesson"]="list"
-  ["exam"]="list"
-)
-declare -A SERVICE_DOWN_V_TARGETS=(
-  ["ObjectStorage"]="down-v"
-  ["Backend_Auth-Service"]="down-v"
-  ["Backend-Messaging-Service"]="down-v"
-  ["Backend-User-Service"]="down"
-  ["Backend-Lesson"]="down-v"
-  ["exam"]="down"
-)
+
+# Make targets run on every service for each lifecycle command, assuming all
+# per-service Makefiles expose the same targets.
+SERVICE_ENV_TARGETS=(env)
+SERVICE_UP_TARGETS=(env all)
+SERVICE_DOWN_TARGETS=(down)
+SERVICE_LIST_TARGETS=(list)
+SERVICE_DOWN_V_TARGETS=(down-v)
 
 usage() {
   cat <<EOF
@@ -68,15 +58,12 @@ Usage:
   ./run.sh <service> [make targets...]   one service, targets passed to make -C
 
 Global commands:
-  env        Generate the .env files (skipped when they already exist)
-  env-force  Regenerate the .env files, overwriting the existing ones
-  network    Create the docker networks (public, api, monitoring) if missing
-  up         Create the docker networks, start the main stack and every service
-  down       Stop and remove the containers of the stack and every service
-  down-v     Same as down, and remove the volumes where supported (data loss)
-  services   Start every service without the main stack
-  list       Print each service name and run its 'make list' target
-  help       Show this help
+EOF
+  local c
+  for c in "${COMMANDS[@]}"; do
+    printf '  %-10s %s\n' "$c" "${CMD_HELP[$c]}"
+  done
+  cat <<EOF
 
 Per-service commands (passed straight to 'make -C <service>'):
   ./run.sh <service> <make targets...>   any target of the service Makefile
@@ -134,19 +121,19 @@ service_make() {
 cmd_env() {
   deploy_env
   for service in "${SERVICE_ORDER[@]}"; do
-    if [[ -n "${SERVICE_ENV_TARGETS[$service]:-}" ]]; then
-      service_make "$service" "${SERVICE_ENV_TARGETS[$service]}"
-    fi
+    service_make "$service" "${SERVICE_ENV_TARGETS[@]}"
   done
 }
 
 cmd_env_force() {
   deploy_env_force
   for service in "${SERVICE_ORDER[@]}"; do
-    if [[ -n "${SERVICE_ENV_TARGETS[$service]:-}" ]]; then
-      service_make "$service" "${SERVICE_ENV_TARGETS[$service]}"
-    fi
+    service_make "$service" "${SERVICE_ENV_TARGETS[@]}"
   done
+}
+
+cmd_network() {
+  create_networks
 }
 
 cmd_up() {
@@ -154,8 +141,7 @@ cmd_up() {
   create_networks
   compose up -d --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
-    # shellcheck disable=SC2086
-    service_make "$service" ${SERVICE_UP_TARGETS[$service]}
+    service_make "$service" "${SERVICE_UP_TARGETS[@]}"
   done
   print_url
 }
@@ -163,24 +149,21 @@ cmd_up() {
 cmd_services() {
   create_networks
   for service in "${SERVICE_ORDER[@]}"; do
-    # shellcheck disable=SC2086
-    service_make "$service" ${SERVICE_UP_TARGETS[$service]}
+    service_make "$service" "${SERVICE_UP_TARGETS[@]}"
   done
 }
 
 cmd_down() {
   compose down --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
-    # shellcheck disable=SC2086
-    service_make "$service" down
+    service_make "$service" "${SERVICE_DOWN_TARGETS[@]}"
   done
 }
 
 cmd_down_v() {
   compose down -v --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
-    # shellcheck disable=SC2086
-    service_make "$service" ${SERVICE_DOWN_V_TARGETS[$service]}
+    service_make "$service" "${SERVICE_DOWN_V_TARGETS[@]}"
   done
 }
 
@@ -192,10 +175,7 @@ cmd_list() {
       printf '%s (no Makefile)\n' "$service"
       continue
     fi
-    if [[ -n "${SERVICE_LIST_TARGETS[$service]:-}" ]]; then
-      # shellcheck disable=SC2086
-      service_make "$service" ${SERVICE_LIST_TARGETS[$service]}
-    fi
+    service_make "$service" "${SERVICE_LIST_TARGETS[@]}"
     echo ''
   done
 }
@@ -205,27 +185,67 @@ start_single_service() {
   shift
   if (($# == 0)); then
     create_networks
-    # shellcheck disable=SC2086
-    service_make "$service" ${SERVICE_UP_TARGETS[$service]}
+    service_make "$service" "${SERVICE_UP_TARGETS[@]}"
   else
     service_make "$service" "$@"
   fi
+}
+
+# A subprocess cannot modify the caller's shell, so this only prints the code;
+# the user registers it with: eval "$(./run.sh completion)" (bash and zsh).
+cmd_completion() {
+  cat <<EOF
+if [ -n "\${ZSH_VERSION:-}" ]; then
+  source '$SCRIPT_DIR/run-completion.zsh'
+else
+  source '$SCRIPT_DIR/run-completion.bash'
+fi
+EOF
+}
+
+# One-shot install: append the completion source line to the user's rc file,
+# so completion works in every new shell without copy-pasting anything.
+cmd_completion_install() {
+  local rc_file completion_file line shell_name
+  shell_name="$(basename "${SHELL:-bash}")"
+  if [[ "$shell_name" == zsh ]]; then
+    rc_file="$HOME/.zshrc"
+    completion_file="run-completion.zsh"
+  elif [[ "$shell_name" == bash ]]; then
+    rc_file="$HOME/.bashrc"
+    completion_file="run-completion.bash"
+  else
+    printf '%bUnsupported shell: %s (bash and zsh only).%b\n' \
+      "$ERR" "$shell_name" "$RESET" >&2
+    exit 1
+  fi
+  line="source '$SCRIPT_DIR/$completion_file'"
+  if [[ -f "$rc_file" ]] && grep -Fq "$SCRIPT_DIR/$completion_file" "$rc_file"; then
+    printf '%bCompletion is already registered in %s.%b\n' \
+      "$INFO" "$rc_file" "$RESET"
+    return
+  fi
+  {
+    printf '\n# run.sh completion (added by: ./run.sh completion-install)\n'
+    printf '%s\n' "$line"
+  } >>"$rc_file"
+  printf '%bAdded to %s:\n  %s\n%b' "$INFO" "$rc_file" "$line" "$RESET"
+  printf 'Open a new terminal, or run: source %s\n' "$rc_file"
 }
 
 main() {
   local cmd="${1:-help}"
 
   case "$cmd" in
-  env) cmd_env ;;
-  env-force) cmd_env_force ;;
-  network) create_networks ;;
-  up) cmd_up ;;
-  down) cmd_down ;;
-  down-v) cmd_down_v ;;
-  services) cmd_services ;;
-  list) cmd_list ;;
   help | -h | --help) usage ;;
   *)
+    # Dispatch by convention: the command list is COMMANDS, and each command
+    # maps to a cmd_<name> function with '-' replaced by '_'.
+    local fn="cmd_${cmd//-/_}" service
+    if [[ " ${COMMANDS[*]} " == *" $cmd "* ]] && declare -F "$fn" >/dev/null; then
+      "$fn"
+      return
+    fi
     for service in "${SERVICE_ORDER[@]}"; do
       if [[ "$cmd" == "$service" ]]; then
         start_single_service "$service" "${@:2}"
@@ -239,4 +259,10 @@ main() {
   esac
 }
 
-main "$@"
+# When executed, run normally. When sourced (from bash), register completion.
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+  main "$@"
+else
+  # shellcheck source=run-completion.bash
+  source "$SCRIPT_DIR/run-completion.bash"
+fi
