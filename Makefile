@@ -8,7 +8,6 @@ FORCE:
 Makefile: ;
 
 # Print the code that registers shell completion. Run in your shell:
-#   eval "$$(make completion)"
 .PHONY: completion
 completion:
 	@./run.sh completion

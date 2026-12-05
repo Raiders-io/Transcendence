@@ -161,6 +161,14 @@ cmd_down() {
 }
 
 cmd_down_v() {
+  printf '%bWARNING: this will stop and remove every container and DELETE ALL VOLUMES.\nAll data stored in the databases and volumes will be permanently lost.%b\n' \
+    "$ERR" "$RESET" >&2
+  local reply
+  read -r -p "Are you sure you want to delete? [y/N] " reply
+  if [[ "$reply" != y && "$reply" != Y ]]; then
+    printf '%bAborted: nothing was deleted.%b\n' "$INFO" "$RESET"
+    return
+  fi
   compose down -v --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_DOWN_V_TARGETS[@]}"
