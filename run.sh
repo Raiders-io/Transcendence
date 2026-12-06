@@ -9,10 +9,6 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEPLOY_DIR="$SCRIPT_DIR/deployment"
-COMPOSE_FILE="srcs/compose.yml"
-ENV_FILE="srcs/.env"
-PROJECT="srcs"
 
 # Colors for status lines (bold magenta / bold red / reset), like the Makefiles
 INFO=$'\033[1;35m'
@@ -41,7 +37,7 @@ declare -A CMD_HELP=(
   [help]="Show this help"
 )
 
-SERVICE_ORDER=(ObjectStorage Backend_Auth-Service Backend-Messaging-Service Backend-User-Service Backend-Lesson exam)
+SERVICE_ORDER=(ObjectStorage Backend_Auth-Service Backend-Messaging-Service Backend-User-Service Backend-Lesson exam deployment)
 
 # Make targets run on every service for each lifecycle command, assuming all
 # per-service Makefiles expose the same targets.
@@ -74,10 +70,6 @@ Services:
 EOF
 }
 
-compose() {
-  (cd "$DEPLOY_DIR" && docker compose -f "$COMPOSE_FILE" -p "$PROJECT" "$@")
-}
-
 create_networks() {
   docker network inspect public-network >/dev/null 2>&1 || docker network create public-network
   docker network inspect api-network >/dev/null 2>&1 || docker network create --internal api-network
@@ -88,23 +80,6 @@ print_url() {
   echo
   printf '%bURL : https://%s:4443/%b\n' "$INFO" "$(hostname)" "$RESET"
   echo
-}
-
-deploy_env_exists() {
-  [[ -f "$DEPLOY_DIR/$ENV_FILE" ]]
-}
-
-deploy_env() {
-  if deploy_env_exists; then
-    printf '%b%s already exists; use env-force to regenerate it.%b\n' \
-      "$INFO" "$ENV_FILE" "$RESET"
-  else
-    (cd "$DEPLOY_DIR" && bash ./setup_env.sh)
-  fi
-}
-
-deploy_env_force() {
-  (cd "$DEPLOY_DIR" && printf 'y\n' | bash ./setup_env.sh)
 }
 
 service_make() {
@@ -119,14 +94,12 @@ service_make() {
 }
 
 cmd_env() {
-  deploy_env
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_ENV_TARGETS[@]}"
   done
 }
 
 cmd_env_force() {
-  deploy_env_force
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_ENV_TARGETS[@]}"
   done
@@ -137,9 +110,7 @@ cmd_network() {
 }
 
 cmd_up() {
-  deploy_env
   create_networks
-  compose up -d --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_UP_TARGETS[@]}"
   done
@@ -154,7 +125,6 @@ cmd_services() {
 }
 
 cmd_down() {
-  compose down --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_DOWN_TARGETS[@]}"
   done
@@ -169,7 +139,6 @@ cmd_down_v() {
     printf '%bAborted: nothing was deleted.%b\n' "$INFO" "$RESET"
     return
   fi
-  compose down -v --remove-orphans
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_DOWN_V_TARGETS[@]}"
   done
