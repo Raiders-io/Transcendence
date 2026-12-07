@@ -139,6 +139,8 @@ For more information about the features, you should see directly in each service
 
 Total is `22` if all modules are validated.
 
+The custom module (`@yosone/broker`) is justified in detail in [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
+
 ## Resources
 
 See G-Docs for references
