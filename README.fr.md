@@ -6,23 +6,22 @@ _Ce projet a été réalisé dans le cadre du programme 42 par ppontet, halnuma,
 
 ## 📋 Table des matières
 
-- [Transcendance](#transcendance)
+- [Transcendence](#transcendence)
   - [Contexte](#contexte)
   - [📋 Table des matières](#-table-des-matières)
-  - [Langages](#langages)
+  - [Langues](#langues)
   - [Introduction](#introduction)
   - [Description](#description)
-  - [⚙️ Instructions](#️-instructions)
-    - [Configuration requise pour le serveur hôte](#configuration-requise-pour-le-serveur-hôte)
-    - [Configuration requise pour l'utilisateur](#configuration-requise-pour-l'utilisateur)
+    - [Exigences pour le serveur hôte](#exigences-pour-le-serveur-hôte)
+    - [Configuration requise pour l’utilisateur](#configuration-requise-pour-lutilisateur)
     - [Pour le développement](#pour-le-développement)
     - [Comment exécuter le projet](#comment-exécuter-le-projet)
-  - [Gestion du projet](#project-management)
-  - [🔧 Architecture (pile technique)](#-architecture-technical-stack)
-  - [Schéma de la base de données](#database-schema)
-  - [🚀 Fonctionnalités](#-features)
+  - [Gestion du projet](#gestion-du-projet)
+  - [🔧 Architecture (pile technique)](#-architecture-pile-technique)
+  - [Schéma de la base de données](#schéma-de-la-base-de-données)
+  - [🚀 Fonctionnalités](#-fonctionnalités)
   - [Modules](#modules)
-  - [Ressources](#resources)
+  - [Ressources](#ressources)
 
 ## Langues
 
@@ -138,6 +137,8 @@ Pour plus d'informations sur les fonctionnalités, veuillez consulter directemen
 | 2      | Mise en œuvre d’un module personnalisé ne figurant pas dans la liste ci-dessus.                                                                                               | @yosone/broker                   |
 
 Le total est de `22` si tous les modules sont validés.
+
+Le module au choix (`@yosone/broker`) est expliqué en détail (en anglais) dans [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
 
 ## Ressources
 
