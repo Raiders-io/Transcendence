@@ -135,11 +135,14 @@ For more information about the features, you should see directly in each service
 | 2     | Monitoring system with Prometheus and Grafana.                                                                           | deployment     |
 | 2     | Backend as microservices.                                                                                                | Every API      |
 | 1     | GDPR compliance features.                                                                                                | ObjectStorage  |
+| 1     | Harden and optimize Docker images, isolate Docker networks, and manage npm dependency vulnerabilities.                   | Deployment     |
 | 2     | Implement a custom module that is not listed above.                                                                      | @yosone/broker |
 
-Total is `22` if all modules are validated.
+The Minor module (container and dependency security, 1 point) is justified in [docs/MINOR_MODULE.md](docs/MINOR_MODULE.md).
 
-The custom module (`@yosone/broker`) is justified in detail in [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
+The custom Major module (`@yosone/broker`) is justified in detail in [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
+
+Total is `23` if all modules are validated.
 
 ## Resources
 

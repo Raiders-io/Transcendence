@@ -134,11 +134,14 @@ Pour plus d'informations sur les fonctionnalités, veuillez consulter directemen
 | 2      | Système de surveillance avec Prometheus et Grafana.                                                                                                                           | Déploiement                      |
 | 2      | Backend sous forme de microservices.                                                                                                                                          | Toutes les API                   |
 | 1      | Fonctionnalités de conformité au RGPD.                                                                                                                                        | ObjectStorage                    |
+| 1      | Renforcement et optimisation des images Docker, séparation des réseaux Docker et gestion des vulnérabilités des dépendances npm.                                               | Déploiement                      |
 | 2      | Mise en œuvre d’un module personnalisé ne figurant pas dans la liste ci-dessus.                                                                                               | @yosone/broker                   |
 
-Le total est de `22` si tous les modules sont validés.
+La justification du module Minor (sécurité des conteneurs et des dépendances, 1 point) se trouve dans [docs/MINOR_MODULE.md](docs/MINOR_MODULE.md).
 
-Le module au choix (`@yosone/broker`) est expliqué en détail (en anglais) dans [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
+Le module Major personnalisé (`@yosone/broker`) est expliqué en détail (en anglais) dans [docs/MAJOR_MODULE.md](docs/MAJOR_MODULE.md).
+
+Le total est de `23` si tous les modules sont validés.
 
 ## Ressources
 
