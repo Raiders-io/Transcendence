@@ -145,7 +145,4 @@ Le total est de `23` si tous les modules sont validés.
 
 ## Ressources
 
-Consultez G-Docs pour les références
-Expliquez comment l’IA a été utilisée, pour quelles tâches et dans quelles parties
-// TODO : noter toutes les références et sources ici
-Pour plus d’informations sur la manière dont l’IA a été utilisée, pour quelles tâches et dans quelles parties, veuillez consulter directement chaque service.
+Voir [Resources](RESOURCES.md)

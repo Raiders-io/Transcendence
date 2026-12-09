@@ -145,9 +145,4 @@ Total is `23` if all modules are validated.
 
 ## Resources
 
-See G-Docs for references
-Explain how AI was used for which tasks and which parts
-
-// TODO noter toutes les références et sources ici
-
-For more information about how AI was used, for which tasks and which parts, you should see directly in each service.
+See [Resources](RESOURCES.md)
