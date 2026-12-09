@@ -19,3 +19,6 @@
 [submodule "exam"]
 	path = exam
 	url = git@github.com:Raiders-io/exam
+[submodule "Message-Broker"]
+  path = Message-Broker
+  url = git@github.com:Raiders-io/Message-Broker.git
