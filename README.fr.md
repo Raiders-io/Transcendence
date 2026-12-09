@@ -133,8 +133,8 @@ Pour plus d'informations sur les fonctionnalités, veuillez consulter directemen
 | 1      | Tableau de bord d’analyse et d’informations sur l’activité des utilisateurs.                                                                                                  | utilisateur                      |
 | 2      | Système de surveillance avec Prometheus et Grafana.                                                                                                                           | Déploiement                      |
 | 2      | Backend sous forme de microservices.                                                                                                                                          | Toutes les API                   |
-| 1      | Fonctionnalités de conformité au RGPD.                                                                                                                                        | ObjectStorage                    |
-| 1      | Renforcement et optimisation des images Docker, séparation des réseaux Docker et gestion des vulnérabilités des dépendances npm.                                               | Déploiement                      |
+| 1      | Fonctionnalités de conformité au RGPD.                                                                                                                                        | Frontend                         |
+| 1      | Renforcement et optimisation des images Docker, séparation des réseaux Docker et gestion des vulnérabilités des dépendances npm.                                              | Déploiement                      |
 | 2      | Mise en œuvre d’un module personnalisé ne figurant pas dans la liste ci-dessus.                                                                                               | @yosone/broker                   |
 
 La justification du module Minor (sécurité des conteneurs et des dépendances, 1 point) se trouve dans [docs/MINOR_MODULE.md](docs/MINOR_MODULE.md).

@@ -19,12 +19,12 @@
 ### Docker
 
 - [Docker : distroless](https://docs.docker.com/dhi/core-concepts/distroless/)
-[Docker : debug](https://docs.docker.com/reference/cli/docker/debug/)
-[Docker, alpine vs distroless vs scratch](https://medium.com/google-cloud/alpine-distroless-or-scratch-caac35250e0b)
-[Docker : multi-stage build](https://docs.docker.com/build/building/multi-stage/)
-[Docker : publish your images](https://docs.docker.com/get-started/introduction/build-and-push-first-image/)
-[Docker : profiles](https://docs.docker.com/compose/how-tos/profiles/)
-[GCT Distroless (no shell)](https://github.com/GoogleContainerTools/distroless)
+  [Docker : debug](https://docs.docker.com/reference/cli/docker/debug/)
+  [Docker, alpine vs distroless vs scratch](https://medium.com/google-cloud/alpine-distroless-or-scratch-caac35250e0b)
+  [Docker : multi-stage build](https://docs.docker.com/build/building/multi-stage/)
+  [Docker : publish your images](https://docs.docker.com/get-started/introduction/build-and-push-first-image/)
+  [Docker : profiles](https://docs.docker.com/compose/how-tos/profiles/)
+  [GCT Distroless (no shell)](https://github.com/GoogleContainerTools/distroless)
 
 ### Services
 

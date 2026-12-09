@@ -119,23 +119,23 @@ For more information about the features, you should see directly in each service
 
 ## Modules
 
-| Value | Modules                                                                                                                  | Context        |
-| ----- | -------------------------------------------------------------------------------------------------------------------------| -------------- |
-| 2     | Use a framework for both the frontend and backend.                                                                       | Every API      |
-| 2     | Implement real-time features using WebSockets or similar technology.                                                     | messaging      |
-| 2     | Allow users to interact with other users.                                                                                | user           |
-| 2     | A public API to interact with the database with a secured API key, rate limiting, documentation, and at least 5 endpoints| Every API      |
-| 1     | Use an ORM for the database.                                                                                             | Every API      |
-| 1     | Implement advanced search functionality with filters, sorting, and pagination.                                           | Every API      |
-| 1     | File upload and management system.                                                                                       | ObjectStorage  |
-| 1     | Support for additional browsers.                                                                                         | Frontend       |
-| 2     | Standard user management and authentication.                                                                             | Auth and user  |
-| 1     | User activity analytics and insights dashboard.                                                                          | user           |
-| 2     | Monitoring system with Prometheus and Grafana.                                                                           | deployment     |
-| 2     | Backend as microservices.                                                                                                | Every API      |
-| 1     | GDPR compliance features.                                                                                                | ObjectStorage  |
-| 1     | Harden and optimize Docker images, isolate Docker networks, and manage npm dependency vulnerabilities.                   | Deployment     |
-| 2     | Implement a custom module that is not listed above.                                                                      | @yosone/broker |
+| Value | Modules                                                                                                                   | Context        |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 2     | Use a framework for both the frontend and backend.                                                                        | Every API      |
+| 2     | Implement real-time features using WebSockets or similar technology.                                                      | messaging      |
+| 2     | Allow users to interact with other users.                                                                                 | user           |
+| 2     | A public API to interact with the database with a secured API key, rate limiting, documentation, and at least 5 endpoints | Every API      |
+| 1     | Use an ORM for the database.                                                                                              | Every API      |
+| 1     | Implement advanced search functionality with filters, sorting, and pagination.                                            | Every API      |
+| 1     | File upload and management system.                                                                                        | ObjectStorage  |
+| 1     | Support for additional browsers.                                                                                          | Frontend       |
+| 2     | Standard user management and authentication.                                                                              | Auth and user  |
+| 1     | User activity analytics and insights dashboard.                                                                           | user           |
+| 2     | Monitoring system with Prometheus and Grafana.                                                                            | deployment     |
+| 2     | Backend as microservices.                                                                                                 | Every API      |
+| 1     | GDPR compliance features.                                                                                                 | Frontend       |
+| 1     | Harden and optimize Docker images, isolate Docker networks, and manage npm dependency vulnerabilities.                    | Deployment     |
+| 2     | Implement a custom module that is not listed above.                                                                       | @yosone/broker |
 
 The Minor module (container and dependency security, 1 point) is justified in [docs/MINOR_MODULE.md](docs/MINOR_MODULE.md).
 
