@@ -37,7 +37,7 @@ declare -A CMD_HELP=(
   [help]="Show this help"
 )
 
-SERVICE_ORDER=(ObjectStorage Backend_Auth-Service Backend-Messaging-Service Backend-User-Service Backend-Lesson exam deployment)
+SERVICE_ORDER=(deployment Backend_Auth-Service Backend-User-Service ObjectStorage Backend-Messaging-Service Backend-Lesson exam)
 
 # Make targets run on every service for each lifecycle command, assuming all
 # per-service Makefiles expose the same targets.
@@ -114,7 +114,6 @@ cmd_up() {
   for service in "${SERVICE_ORDER[@]}"; do
     service_make "$service" "${SERVICE_UP_TARGETS[@]}"
   done
-  print_url
 }
 
 cmd_services() {
@@ -211,7 +210,7 @@ cmd_completion_install() {
 }
 
 main() {
-  local cmd="${1:-help}"
+  local cmd="${1:-up}"
 
   case "$cmd" in
   help | -h | --help) usage ;;

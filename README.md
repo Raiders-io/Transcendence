@@ -61,11 +61,10 @@ Global prerequisites :
 
 You will need at least :
 
-- `git` with `git submodules` or target the branch `monorepo` to use subtrees
+- `git` with `git submodules`
   - for submodules, we advise you to use the commands :
     - `git clone --recurse-submodules git@github.com:Raiders-io/Transcendence.git`
     - or `git submodule update --init --recursive` if you already cloned this repository
-  - for the `monorepo` with subtrees, you can directly clone and you should have access to full history of all services
 - `docker` (with docker compose)
 - Internet access to download images from Docker Hub (or DHI.io)
 - `admin permissions` if you want to modify the `/etc/hosts` file (and use the URL, `https://raiders.io/`, instead of `https://127.0.0.1/`)
