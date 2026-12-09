@@ -101,7 +101,7 @@ cmd_env() {
 
 cmd_env_force() {
   for service in "${SERVICE_ORDER[@]}"; do
-    service_make "$service" "${SERVICE_ENV_TARGETS[@]}"
+    service_make "$service" "${SERVICE_ENV_TARGETS[@]}-force" 
   done
 }
 
