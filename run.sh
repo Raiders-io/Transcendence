@@ -25,19 +25,19 @@ RESET=$'\033[0m'
 COMMANDS=(env env-force network up down down-v services list completion completion-install help)
 declare -A CMD_HELP=(
   [env]="Generate the .env files (skipped when they already exist)"
-  [env-force]="Regenerate the .env files, overwriting the existing ones"
+  [env - force]="Regenerate the .env files, overwriting the existing ones"
   [network]="Create the docker networks (public, api, monitoring) if missing"
   [up]="Create the docker networks, start the main stack and every service"
   [down]="Stop and remove the containers of the stack and every service"
-  [down-v]="Same as down, and remove the volumes where supported (data loss)"
+  [down - v]="Same as down, and remove the volumes where supported (data loss)"
   [services]="Start every service without the main stack"
   [list]="Print each service name and run its 'make list' target"
   [completion]="Print shell code enabling completion: eval \"\$(./run.sh completion)\""
-  [completion-install]="Register completion permanently in ~/.zshrc or ~/.bashrc"
+  [completion - install]="Register completion permanently in ~/.zshrc or ~/.bashrc"
   [help]="Show this help"
 )
 
-SERVICE_ORDER=(deployment Backend_Auth-Service Backend-User-Service ObjectStorage Backend-Messaging-Service Backend-Lesson exam)
+SERVICE_ORDER=(ObjectStorage deployment Backend_Auth-Service Backend-User-Service Backend-Messaging-Service Backend-Lesson exam)
 
 # Make targets run on every service for each lifecycle command, assuming all
 # per-service Makefiles expose the same targets.
@@ -101,7 +101,7 @@ cmd_env() {
 
 cmd_env_force() {
   for service in "${SERVICE_ORDER[@]}"; do
-    service_make "$service" "${SERVICE_ENV_TARGETS[@]}-force" 
+    service_make "$service" "${SERVICE_ENV_TARGETS[@]}-force"
   done
 }
 
