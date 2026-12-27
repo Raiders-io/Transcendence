@@ -22,7 +22,7 @@ RESET=$'\033[0m'
 # and run-completion.bash / run-completion.zsh extract this exact line with
 # sed, so keep it on a single line. Dispatch convention: <cmd> -> cmd_<cmd>
 # with '-' replaced by '_'.
-COMMANDS=(env env-force network up down down-v services list completion completion-install help)
+COMMANDS=(env env-force network up down down-v services list enable-production disable-production completion completion-install help)
 declare -A CMD_HELP=(
   [env]="Generate the .env files (skipped when they already exist)"
   [env - force]="Regenerate the .env files, overwriting the existing ones"
@@ -32,6 +32,8 @@ declare -A CMD_HELP=(
   [down - v]="Same as down, and remove the volumes where supported (data loss)"
   [services]="Start every service without the main stack"
   [list]="Print each service name and run its 'make list' target"
+  [enable - production]="Switch all Makefiles to *compose.production.yml"
+  [disable - production]="Switch all Makefiles back to *compose.yml"
   [completion]="Print shell code enabling completion: eval \"\$(./run.sh completion)\""
   [completion - install]="Register completion permanently in ~/.zshrc or ~/.bashrc"
   [help]="Show this help"
@@ -153,6 +155,34 @@ cmd_list() {
     fi
     service_make "$service" "${SERVICE_LIST_TARGETS[@]}"
     echo ''
+  done
+}
+
+cmd_enable_production() {
+  local service makefile
+  for service in "${SERVICE_ORDER[@]}"; do
+    makefile="$SCRIPT_DIR/$service/Makefile"
+    if [[ -f "$makefile" ]]; then
+      printf '%b==> %s: enable production compose files%b\n' "$INFO" "$service" "$RESET"
+      sed -i \
+        -e 's|\(COMPOSE_FILE\s*[:?]\?=\s*\)\(.*/\)\?compose\.yml|\1\2compose.production.yml|g' \
+        -e 's|\(COMPOSE_FILE\s*[:?]\?=\s*\)\(.*/\)\?docker-compose\.yml|\1\2docker-compose.production.yml|g' \
+        "$makefile"
+    fi
+  done
+}
+
+cmd_disable_production() {
+  local service makefile
+  for service in "${SERVICE_ORDER[@]}"; do
+    makefile="$SCRIPT_DIR/$service/Makefile"
+    if [[ -f "$makefile" ]]; then
+      printf '%b==> %s: disable production compose files%b\n' "$INFO" "$service" "$RESET"
+      sed -i \
+        -e 's|\(COMPOSE_FILE\s*[:?]\?=\s*\)\(.*/\)\?compose\.production\.yml|\1\2compose.yml|g' \
+        -e 's|\(COMPOSE_FILE\s*[:?]\?=\s*\)\(.*/\)\?docker-compose\.production\.yml|\1\2docker-compose.yml|g' \
+        "$makefile"
+    fi
   done
 }
 
